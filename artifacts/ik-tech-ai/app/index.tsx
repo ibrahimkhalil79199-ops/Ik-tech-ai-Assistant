@@ -470,9 +470,12 @@ const showSystemNotification = async (title: string, body: string, category: str
     if (!browser.Notification || browser.Notification.permission !== 'granted') return false;
     const registration = await getServiceWorkerRegistration();
     if (!registration) return false;
+        const iconBase = getWebBasePath();
     await registration.showNotification(title, {
       body,
       tag: category,
+      icon: `${iconBase}icon-192.png`,
+      badge: `${iconBase}notification-badge.png`,
       data: { category, url: `${registration.scope}?open=${encodeURIComponent(category)}` },
     });
     return true;
