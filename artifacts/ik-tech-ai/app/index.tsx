@@ -5510,13 +5510,8 @@ const handleForgotPassword = useCallback(async () => {
   // Like: the Dislike button disappears. Dislike: a box opens to write why; the AI then corrects itself.
   const handleFeedback = (message: ChatMessage, type: 'like' | 'dislike') => {
     Haptics.selectionAsync().catch(() => {});
-    if (messageFeedback[message.id] === type) {
-      const next = { ...messageFeedback };
-      delete next[message.id];
-      saveFeedbackMap(next);
-      showToast('Feedback removed', 'close-circle');
-      return;
-    }
+        // Once a choice is made it is locked: tapping again changes nothing.
+    if (messageFeedback[message.id]) return;
     if (type === 'like') {
       saveFeedbackMap({ ...messageFeedback, [message.id]: 'like' });
       showToast('Thank you for feedback', 'thumbs-up');
