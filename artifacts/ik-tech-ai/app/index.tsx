@@ -5667,7 +5667,18 @@ const handleForgotPassword = useCallback(async () => {
             setAuthBusy(true);
             try {
               if (Platform.OS === 'web') {
-  await signInWithRedirect(auth, new GoogleAuthProvider());
+  const googleProvider = new GoogleAuthProvider();
+  googleProvider.setCustomParameters({ prompt: 'select_account' });
+  try {
+    await signInWithPopup(auth, googleProvider);
+  } catch (popupError: any) {
+    const popupCode = String(popupError?.code || '');
+    if (popupCode === 'auth/popup-blocked' || popupCode === 'auth/operation-not-supported-in-this-environment') {
+      await signInWithRedirect(auth, googleProvider);
+      return;
+    }
+    throw popupError;
+  }
 } else {
   const GoogleSignin = GoogleSigninModule?.GoogleSignin;
   if (!GoogleSignin || !GOOGLE_WEB_CLIENT_ID) {
