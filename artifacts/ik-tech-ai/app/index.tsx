@@ -6982,7 +6982,7 @@ const handleForgotPassword = useCallback(async () => {
                         <Modal visible={!!cropUri} animationType="slide" statusBarTranslucent onRequestClose={() => setCropUri(null)}>
                           {cropUri ? <CropEditor uri={cropUri} onCancel={() => setCropUri(null)} onDone={saveCroppedImage} /> : null}
                         </Modal>
-                        <Modal visible={!!mediaViewer} animationType="slide" statusBarTranslucent onRequestClose={() => setMediaViewer(null)}>
+                  
                           {dislikeTarget ? (
                       <Modal visible transparent animationType="fade" statusBarTranslucent onRequestClose={() => setDislikeTarget(null)}>
                         <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.62)', alignItems: 'center', justifyContent: 'flex-start', paddingTop: 90, paddingHorizontal: 22 }}>
@@ -7010,6 +7010,7 @@ const handleForgotPassword = useCallback(async () => {
                         </View>
                       </Modal>
                     ) : null}
+        <Modal visible={!!mediaViewer} animationType="slide" statusBarTranslucent onRequestClose={() => setMediaViewer(null)}>
                     {mediaViewer ? <MediaViewer media={mediaViewer} onClose={() => setMediaViewer(null)} onExternal={() => { const media = mediaViewer; setMediaViewer(null); if (media) setTimeout(() => { void openExternalFile(media.uri, media.name, media.mimeType); }, 350); }} /> : null}
                         </Modal>
 
