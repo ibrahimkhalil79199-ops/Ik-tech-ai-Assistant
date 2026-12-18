@@ -3575,6 +3575,9 @@ const handleForgotPassword = useCallback(async () => {
       setImageBusy(true);
       setGeneratedImageUri(null);
       try {
+        const sourceImage = imageMode === 'edit' && imageEditBase64
+  ? await compressImageDataUri(`data:${imageEditSource?.mimeType || 'image/jpeg'};base64,${imageEditBase64}`)
+  : null;
         const token = await currentUser.getIdToken();
         const response = await fetch('https://autumn-field-496d.ibrahimkhalil79199.workers.dev/', {
           method: 'POST',
@@ -3585,9 +3588,7 @@ const handleForgotPassword = useCallback(async () => {
           body: JSON.stringify({
             action: 'generate_image',
             prompt,
-            image: imageMode === 'edit' && imageEditBase64
-              ? `data:${imageEditSource?.mimeType || 'image/jpeg'};base64,${imageEditBase64}`
-              : null,
+            image: sourceImage,
           }),
         });
         const payload = await response.json();
